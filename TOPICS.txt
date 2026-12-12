@@ -1,0 +1,7 @@
+action
+platformer
+shooter
+side-scroller
+browser-game
+html5-canvas
+javascript
