@@ -28,25 +28,10 @@
   cv.addEventListener('mousedown', () => { mouse.down = true; sync(); });
   window.addEventListener('mouseup', () => { mouse.down = false; sync(); });
   function title() {
-    const ctx = cv.getContext('2d');
-    ctx.fillStyle = '#0d2818'; ctx.fillRect(0, 0, 640, 400);
-    ctx.fillStyle = 'rgba(6,10,6,0.85)'; ctx.fillRect(0, 0, 640, 400);
-    ctx.fillStyle = '#66bb6a'; ctx.font = 'bold 36px monospace'; ctx.textAlign = 'center';
-    ctx.fillText('EXIT DOOR GUNNER', 320, 130);
-    ctx.fillStyle = '#ffd54f'; ctx.font = 'bold 20px monospace';
-    ctx.fillText('THREE EPISODES', 320, 162);
-    ctx.fillStyle = '#b0bec5'; ctx.font = '12px monospace';
-    ctx.fillText('Fight your way to the exit', 320, 192);
-    ctx.fillStyle = '#eceff1'; ctx.font = '13px monospace';
-    ['A/D or ←/→ move · SPACE/W/↑ jump · mouse aim · click/J fire', 'Q weapon: pistol / shotgun / chaingun', '3 episodes — reach each EXIT door', 'ENTER start'].forEach((l, i) => ctx.fillText(l, 320, 240 + i * 26));
+    RENDER.title();
   }
   function overlay(t, sub, color) {
-    const ctx = cv.getContext('2d');
-    ctx.fillStyle = 'rgba(6,8,14,0.7)'; ctx.fillRect(160, 140, 320, 140);
-    ctx.fillStyle = color; ctx.font = 'bold 26px monospace'; ctx.textAlign = 'center';
-    ctx.fillText(t, 320, 200); ctx.fillStyle = '#eceff1'; ctx.font = '15px monospace';
-    ctx.fillText(sub, 320, 232); ctx.fillStyle = '#ffd54f'; ctx.font = '12px monospace';
-    ctx.fillText('ENTER', 320, 268);
+    RENDER.overlay(t, sub, color);
   }
   let last = performance.now();
   function frame(now) {
