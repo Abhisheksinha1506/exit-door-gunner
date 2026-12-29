@@ -8,8 +8,29 @@ Side-scrolling run-and-gun through three episodes. Fight to the exit door.
 
 **Play it:** https://exit-door-gunner.vercel.app
 
-
 ![exit-door-gunner Architecture](docs/architecture.svg)
+
+<details>
+<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Entry["1. Entry & Interface (JavaScript/HTML)"]
+        UI["render.js, fx.js"]
+    end
+    subgraph Core["2. Audited Code Modules"]
+        Logic["begin, layer, sky, wrapX"]
+    end
+    subgraph Data["3. State, Assets & Integrations"]
+        Store["Three.js"]
+        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
+    end
+    UI -->|"Invokes / Events"| Logic
+    Logic -->|"Reads / Writes"| Store
+    Logic -.->|"Audit Finding"| Audit
+```
+
+</details>
 
 ## Features
 
