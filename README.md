@@ -8,6 +8,9 @@ Side-scrolling run-and-gun through three episodes. Fight to the exit door.
 
 **Play it:** https://exit-door-gunner.vercel.app
 
+
+![exit-door-gunner Architecture](docs/architecture.svg)
+
 ## Features
 
 - **Three episodes** — jungle road, fortress, and gunner hq, each
